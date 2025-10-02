@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <title>Lista de Tareas PWA</title>
+    <meta name="theme-color" content="#1976d2">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lista de Tareas</h1>
+        </header>
+
+        <main>
+            <div class="add-task-form">
+                <input type="text" id="taskInput" placeholder="Escribe una nueva tarea..." maxlength="100">
+                <button id="addTaskBtn">Nueva Tarea</button>
+            </div>
+
+            <div class="task-stats">
+                <span id="taskCount">0 tareas</span>
+                <button id="clearAllBtn" class="clear-btn">Vaciar</button>
+            </div>
+
+            <div class="task-list">
+                <ul id="taskList"></ul>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <p>¡No tienes tareas pendientes!</p>
+                <p>Añade una nueva tarea arriba</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>PWA - Actividad 2</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(registration => console.log('SW registrado:', registration))
+                .catch(error => console.log('SW error:', error));
+        }
+    </script>
+</body>
+</html>
